@@ -2,9 +2,9 @@ variable "windows_virtual_machine_scale_sets" {
   description = <<EOT
 Map of windows_virtual_machine_scale_sets, attributes below
 Required:
-    - admin_password
-    - admin_password_key_vault_id (optional, alternative to admin_password)
-    - admin_password_key_vault_secret_name (optional, alternative to admin_password)
+    - admin_password (or both of the two fields below)
+    - admin_password_key_vault_id (with admin_password_key_vault_secret_name, reads admin_password from Key Vault instead)
+    - admin_password_key_vault_secret_name (with admin_password_key_vault_id, reads admin_password from Key Vault instead)
     - admin_username
     - instances
     - location
@@ -54,8 +54,8 @@ Optional:
     - capacity_reservation_group_id
     - computer_name_prefix
     - custom_data
-    - custom_data_key_vault_id (alternative to custom_data - read from Key Vault instead)
-    - custom_data_key_vault_secret_name (alternative to custom_data - read from Key Vault instead)
+    - custom_data_key_vault_id (with custom_data_key_vault_secret_name, reads custom_data from Key Vault instead)
+    - custom_data_key_vault_secret_name (with custom_data_key_vault_id, reads custom_data from Key Vault instead)
     - do_not_run_extensions_on_overprovisioned_machines
     - edge_zone
     - encryption_at_host_enabled
@@ -161,13 +161,18 @@ Optional:
     - termination_notification (block):
         - enabled (required)
         - timeout (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - winrm_listener (block):
         - certificate_url (optional)
         - protocol (required)
 EOT
 
   type = map(object({
-    admin_password                                    = string
+    admin_password                                    = optional(string)
     admin_password_key_vault_id                       = optional(string)
     admin_password_key_vault_secret_name              = optional(string)
     admin_username                                    = string
@@ -253,6 +258,10 @@ EOT
       storage_account_type             = string
       write_accelerator_enabled        = optional(bool)
     })
+    termination_notification = optional(object({
+      enabled = bool
+      timeout = optional(string)
+    }))
     spot_restore = optional(object({
       enabled = optional(bool)
       timeout = optional(string)
@@ -345,9 +354,11 @@ EOT
     additional_capabilities = optional(object({
       ultra_ssd_enabled = optional(bool)
     }))
-    termination_notification = optional(object({
-      enabled = bool
-      timeout = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     winrm_listener = optional(list(object({
       certificate_url = optional(string)
@@ -385,6 +396,14 @@ EOT
       )
     ])
     error_message = "Each certificate list must contain at least 1 items"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.windows_virtual_machine_scale_sets : (
+        v.admin_password != null || (v.admin_password_key_vault_id != null && v.admin_password_key_vault_secret_name != null)
+      )
+    ])
+    error_message = "must set admin_password, or both admin_password_key_vault_id and admin_password_key_vault_secret_name"
   }
 }
 

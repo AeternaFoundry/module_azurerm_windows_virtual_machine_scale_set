@@ -277,6 +277,16 @@ resource "azurerm_windows_virtual_machine_scale_set" "windows_virtual_machine_sc
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "winrm_listener" {
     for_each = each.value.winrm_listener != null ? each.value.winrm_listener : []
     content {
