@@ -181,38 +181,38 @@ EOT
     name                                              = string
     resource_group_name                               = string
     sku                                               = string
+    automatic_updates_enabled                         = optional(bool)
+    capacity_reservation_group_id                     = optional(string)
+    computer_name_prefix                              = optional(string)
+    custom_data                                       = optional(string)
+    custom_data_key_vault_id                          = optional(string)
+    custom_data_key_vault_secret_name                 = optional(string)
+    do_not_run_extensions_on_overprovisioned_machines = optional(bool)
+    edge_zone                                         = optional(string)
+    encryption_at_host_enabled                        = optional(bool)
+    eviction_policy                                   = optional(string)
+    extension_operations_enabled                      = optional(bool)
+    extensions_time_budget                            = optional(string)
+    health_probe_id                                   = optional(string)
+    host_group_id                                     = optional(string)
+    license_type                                      = optional(string)
+    max_bid_price                                     = optional(number)
+    overprovision                                     = optional(bool)
+    platform_fault_domain_count                       = optional(number)
+    priority                                          = optional(string)
     provision_vm_agent                                = optional(bool)
     proximity_placement_group_id                      = optional(string)
     resilient_vm_creation_enabled                     = optional(bool)
     resilient_vm_deletion_enabled                     = optional(bool)
     secure_boot_enabled                               = optional(bool)
     single_placement_group                            = optional(bool)
-    timezone                                          = optional(string)
+    source_image_id                                   = optional(string)
     tags                                              = optional(map(string))
-    priority                                          = optional(string)
+    timezone                                          = optional(string)
     upgrade_mode                                      = optional(string)
     user_data                                         = optional(string)
     vtpm_enabled                                      = optional(bool)
-    source_image_id                                   = optional(string)
-    platform_fault_domain_count                       = optional(number)
-    host_group_id                                     = optional(string)
-    max_bid_price                                     = optional(number)
-    license_type                                      = optional(string)
     zone_balance                                      = optional(bool)
-    health_probe_id                                   = optional(string)
-    extensions_time_budget                            = optional(string)
-    extension_operations_enabled                      = optional(bool)
-    eviction_policy                                   = optional(string)
-    encryption_at_host_enabled                        = optional(bool)
-    edge_zone                                         = optional(string)
-    do_not_run_extensions_on_overprovisioned_machines = optional(bool)
-    custom_data                                       = optional(string)
-    custom_data_key_vault_id                          = optional(string)
-    custom_data_key_vault_secret_name                 = optional(string)
-    computer_name_prefix                              = optional(string)
-    capacity_reservation_group_id                     = optional(string)
-    automatic_updates_enabled                         = optional(bool)
-    overprovision                                     = optional(bool)
     zones                                             = optional(set(string))
     network_interface = list(object({
       accelerated_networking_enabled = optional(bool)
@@ -258,54 +258,36 @@ EOT
       storage_account_type             = string
       write_accelerator_enabled        = optional(bool)
     })
-    termination_notification = optional(object({
-      enabled = bool
-      timeout = optional(string)
+    additional_capabilities = optional(object({
+      ultra_ssd_enabled = optional(bool)
     }))
-    spot_restore = optional(object({
-      enabled = optional(bool)
-      timeout = optional(string)
-    }))
-    source_image_reference = optional(object({
-      offer     = string
-      publisher = string
-      sku       = string
-      version   = string
-    }))
-    secret = optional(list(object({
-      certificate = list(object({
-        store = string
-        url   = string
-      }))
-      key_vault_id = string
+    additional_unattend_content = optional(list(object({
+      content = string
+      setting = string
     })))
-    scale_in = optional(object({
-      force_deletion_enabled = optional(bool)
-      rule                   = optional(string)
+    automatic_instance_repair = optional(object({
+      action       = optional(string)
+      enabled      = bool
+      grace_period = optional(string)
     }))
-    rolling_upgrade_policy = optional(object({
-      cross_zone_upgrades_enabled             = optional(bool)
-      max_batch_instance_percent              = number
-      max_unhealthy_instance_percent          = number
-      max_unhealthy_upgraded_instance_percent = number
-      maximum_surge_instances_enabled         = optional(bool)
-      pause_time_between_batches              = string
-      prioritize_unhealthy_instances_enabled  = optional(bool)
+    automatic_os_upgrade_policy = optional(object({
+      automatic_os_upgrade_enabled = bool
+      automatic_rollback_enabled   = bool
     }))
-    plan = optional(object({
-      name      = string
-      product   = string
-      publisher = string
+    boot_diagnostics = optional(object({
+      storage_account_uri = optional(string)
     }))
-    identity = optional(object({
-      identity_ids = optional(set(string))
-      type         = string
-    }))
-    gallery_application = optional(list(object({
-      configuration_blob_uri = optional(string)
-      order                  = optional(number)
-      tag                    = optional(string)
-      version_id             = string
+    data_disk = optional(list(object({
+      caching                   = string
+      create_option             = optional(string)
+      disk_encryption_set_id    = optional(string)
+      disk_iops_read_write      = optional(number)
+      disk_mbps_read_write      = optional(number)
+      disk_size_gb              = number
+      lun                       = number
+      name                      = optional(string)
+      storage_account_type      = string
+      write_accelerator_enabled = optional(bool)
     })))
     extension = optional(list(object({
       auto_upgrade_minor_version = optional(bool)
@@ -323,36 +305,54 @@ EOT
       type                       = string
       type_handler_version       = string
     })))
-    data_disk = optional(list(object({
-      caching                   = string
-      create_option             = optional(string)
-      disk_encryption_set_id    = optional(string)
-      disk_iops_read_write      = optional(number)
-      disk_mbps_read_write      = optional(number)
-      disk_size_gb              = number
-      lun                       = number
-      name                      = optional(string)
-      storage_account_type      = string
-      write_accelerator_enabled = optional(bool)
+    gallery_application = optional(list(object({
+      configuration_blob_uri = optional(string)
+      order                  = optional(number)
+      tag                    = optional(string)
+      version_id             = string
     })))
-    boot_diagnostics = optional(object({
-      storage_account_uri = optional(string)
+    identity = optional(object({
+      identity_ids = optional(set(string))
+      type         = string
     }))
-    automatic_os_upgrade_policy = optional(object({
-      automatic_os_upgrade_enabled = bool
-      automatic_rollback_enabled   = bool
+    plan = optional(object({
+      name      = string
+      product   = string
+      publisher = string
     }))
-    automatic_instance_repair = optional(object({
-      action       = optional(string)
-      enabled      = bool
-      grace_period = optional(string)
+    rolling_upgrade_policy = optional(object({
+      cross_zone_upgrades_enabled             = optional(bool)
+      max_batch_instance_percent              = number
+      max_unhealthy_instance_percent          = number
+      max_unhealthy_upgraded_instance_percent = number
+      maximum_surge_instances_enabled         = optional(bool)
+      pause_time_between_batches              = string
+      prioritize_unhealthy_instances_enabled  = optional(bool)
     }))
-    additional_unattend_content = optional(list(object({
-      content = string
-      setting = string
+    scale_in = optional(object({
+      force_deletion_enabled = optional(bool)
+      rule                   = optional(string)
+    }))
+    secret = optional(list(object({
+      certificate = list(object({
+        store = string
+        url   = string
+      }))
+      key_vault_id = string
     })))
-    additional_capabilities = optional(object({
-      ultra_ssd_enabled = optional(bool)
+    source_image_reference = optional(object({
+      offer     = string
+      publisher = string
+      sku       = string
+      version   = string
+    }))
+    spot_restore = optional(object({
+      enabled = optional(bool)
+      timeout = optional(string)
+    }))
+    termination_notification = optional(object({
+      enabled = bool
+      timeout = optional(string)
     }))
     timeouts = optional(object({
       create = optional(string)
@@ -404,6 +404,22 @@ EOT
       )
     ])
     error_message = "must set admin_password, or both admin_password_key_vault_id and admin_password_key_vault_secret_name"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.windows_virtual_machine_scale_sets : (
+        (v.admin_password_key_vault_id == null) == (v.admin_password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both admin_password_key_vault_id and admin_password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.windows_virtual_machine_scale_sets : (
+        (v.custom_data_key_vault_id == null) == (v.custom_data_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both custom_data_key_vault_id and custom_data_key_vault_secret_name, or neither"
   }
 }
 

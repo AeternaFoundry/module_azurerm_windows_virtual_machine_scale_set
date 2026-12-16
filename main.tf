@@ -18,36 +18,36 @@ resource "azurerm_windows_virtual_machine_scale_set" "windows_virtual_machine_sc
   name                                              = each.value.name
   resource_group_name                               = each.value.resource_group_name
   sku                                               = each.value.sku
+  automatic_updates_enabled                         = each.value.automatic_updates_enabled
+  capacity_reservation_group_id                     = each.value.capacity_reservation_group_id
+  computer_name_prefix                              = each.value.computer_name_prefix
+  custom_data                                       = each.value.custom_data != null ? each.value.custom_data : try(data.azurerm_key_vault_secret.custom_data[each.key].value, null)
+  do_not_run_extensions_on_overprovisioned_machines = each.value.do_not_run_extensions_on_overprovisioned_machines
+  edge_zone                                         = each.value.edge_zone
+  encryption_at_host_enabled                        = each.value.encryption_at_host_enabled
+  eviction_policy                                   = each.value.eviction_policy
+  extension_operations_enabled                      = each.value.extension_operations_enabled
+  extensions_time_budget                            = each.value.extensions_time_budget
+  health_probe_id                                   = each.value.health_probe_id
+  host_group_id                                     = each.value.host_group_id
+  license_type                                      = each.value.license_type
+  max_bid_price                                     = each.value.max_bid_price
+  overprovision                                     = each.value.overprovision
+  platform_fault_domain_count                       = each.value.platform_fault_domain_count
+  priority                                          = each.value.priority
   provision_vm_agent                                = each.value.provision_vm_agent
   proximity_placement_group_id                      = each.value.proximity_placement_group_id
   resilient_vm_creation_enabled                     = each.value.resilient_vm_creation_enabled
   resilient_vm_deletion_enabled                     = each.value.resilient_vm_deletion_enabled
   secure_boot_enabled                               = each.value.secure_boot_enabled
   single_placement_group                            = each.value.single_placement_group
-  timezone                                          = each.value.timezone
+  source_image_id                                   = each.value.source_image_id
   tags                                              = each.value.tags
-  priority                                          = each.value.priority
+  timezone                                          = each.value.timezone
   upgrade_mode                                      = each.value.upgrade_mode
   user_data                                         = each.value.user_data
   vtpm_enabled                                      = each.value.vtpm_enabled
-  source_image_id                                   = each.value.source_image_id
-  platform_fault_domain_count                       = each.value.platform_fault_domain_count
-  host_group_id                                     = each.value.host_group_id
-  max_bid_price                                     = each.value.max_bid_price
-  license_type                                      = each.value.license_type
   zone_balance                                      = each.value.zone_balance
-  health_probe_id                                   = each.value.health_probe_id
-  extensions_time_budget                            = each.value.extensions_time_budget
-  extension_operations_enabled                      = each.value.extension_operations_enabled
-  eviction_policy                                   = each.value.eviction_policy
-  encryption_at_host_enabled                        = each.value.encryption_at_host_enabled
-  edge_zone                                         = each.value.edge_zone
-  do_not_run_extensions_on_overprovisioned_machines = each.value.do_not_run_extensions_on_overprovisioned_machines
-  custom_data                                       = each.value.custom_data != null ? each.value.custom_data : try(data.azurerm_key_vault_secret.custom_data[each.key].value, null)
-  computer_name_prefix                              = each.value.computer_name_prefix
-  capacity_reservation_group_id                     = each.value.capacity_reservation_group_id
-  automatic_updates_enabled                         = each.value.automatic_updates_enabled
-  overprovision                                     = each.value.overprovision
   zones                                             = each.value.zones
 
   dynamic "network_interface" {
